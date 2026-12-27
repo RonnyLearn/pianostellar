@@ -1,0 +1,57 @@
+{
+  "name": "pianostellar",
+  "productName": "PianoStellar",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "traversal",
+  "description": "PianoStellar desktop app (Electron)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test:audio": "electron tests/audio.cjs",
+    "dist:dir": "electron-builder --win dir",
+    "dist:win": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^44.9.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.example.pianostellar",
+    "productName": "PianoStellar",
+    "executableName": "PianoStellar",
+    "directories": {
+      "output": "dist"
+    },
+    "electronLanguages": [
+      "en-US",
+      "ru"
+    ],
+    "asar": true,
+    "asarUnpack": ["node_modules/koffi/build/koffi/win32_x64/*.node"],
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "!node_modules/koffi/build/koffi/!(win32_x64)/**",
+      "!node_modules/koffi/{src,vendor,doc}/**",
+      "splash.html",
+      "icon.ico",
+      "fonts-cache/**/*",
+      "web/**/*"
+    ],
+    "win": {
+      "target": [
+        "dir",
+        "portable"
+      ],
+      "icon": "icon.ico"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.exe"
+    }
+  },
+  "dependencies": {
+    "koffi": "^2.16.3"
+  }
+}
